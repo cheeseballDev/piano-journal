@@ -1,4 +1,4 @@
-package com.example.piano_journal
+package com.cheeseballdev.pianojournal
 
 import io.flutter.embedding.android.FlutterActivity
 

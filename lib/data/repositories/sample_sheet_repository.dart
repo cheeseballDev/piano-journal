@@ -1,8 +1,15 @@
+import 'package:pdfx/pdfx.dart';
+
+import 'package:piano_journal/data/models/import_result.dart';
 import 'package:piano_journal/data/models/sheet_pdf.dart';
 import 'package:piano_journal/data/repositories/sheet_repository.dart';
+import 'package:piano_journal/data/services/sheet_document.dart';
 
 class SampleSheetRepository implements SheetRepository {
   const SampleSheetRepository();
+
+  static const String _readOnlyMessage = 'Sample sheets are read-only';
+  static const String _sampleAssetPath = 'assets/samples/sample_sheet.pdf';
 
   static const List<String> _titles = [
     'Arabesque No. 1',
@@ -56,7 +63,36 @@ class SampleSheetRepository implements SheetRepository {
   Future<List<SheetPdf>> fetchSheets() async {
     return [
       for (final (index, title) in _titles.indexed)
-        SheetPdf(id: 'sample-$index', title: title),
+        SheetPdf(id: 'sample-$index', title: title, filePath: _sampleAssetPath),
     ];
+  }
+
+  @override
+  Future<ImportResult> importSheets() {
+    throw UnsupportedError(_readOnlyMessage);
+  }
+
+  @override
+  Future<void> saveLastPage({
+    required String sheetId,
+    required int lastPage,
+  }) async {}
+
+  @override
+  Future<void> renameSheet({required String sheetId, required String title}) {
+    throw UnsupportedError(_readOnlyMessage);
+  }
+
+  @override
+  Future<void> deleteSheet(String sheetId) {
+    throw UnsupportedError(_readOnlyMessage);
+  }
+
+  @override
+  Future<void> prepareSheets() async {}
+
+  @override
+  Future<SheetDocument> openSheet(SheetPdf sheet) async {
+    return SheetDocument(await PdfDocument.openAsset(sheet.filePath));
   }
 }

@@ -10,11 +10,15 @@ class SheetGridPage extends StatelessWidget {
     required this.sheets,
     required this.layout,
     required this.onSheetPressed,
+    required this.onRenamePressed,
+    required this.onDeletePressed,
   });
 
   final List<SheetPdf> sheets;
   final LibraryGridLayout layout;
   final ValueChanged<SheetPdf> onSheetPressed;
+  final ValueChanged<SheetPdf> onRenamePressed;
+  final ValueChanged<SheetPdf> onDeletePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +52,8 @@ class SheetGridPage extends StatelessWidget {
       key: ValueKey(sheet.id),
       sheet: sheet,
       onPressed: () => onSheetPressed(sheet),
+      onRenamePressed: () => onRenamePressed(sheet),
+      onDeletePressed: () => onDeletePressed(sheet),
     );
   }
 }

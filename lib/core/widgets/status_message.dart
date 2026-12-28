@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-class LibraryMessage extends StatelessWidget {
-  const LibraryMessage({
+class StatusMessage extends StatelessWidget {
+  const StatusMessage({
     super.key,
     required this.icon,
     required this.title,

@@ -45,6 +45,9 @@ abstract final class AppTheme {
         muted: ShadTextDefaultTheme.muted(family: fontFamily)
             .copyWith(color: colorScheme.mutedForeground),
       ),
+      inputTheme: ShadInputTheme(
+        style: TextStyle(color: colorScheme.foreground),
+      ),
     );
   }
 }

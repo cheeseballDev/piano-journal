@@ -2,13 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'package:piano_journal/core/theme/app_theme.dart';
+import 'package:piano_journal/data/repositories/backup_repository.dart';
 import 'package:piano_journal/data/repositories/sheet_repository.dart';
 import 'package:piano_journal/ui/library/views/library_screen.dart';
 
 class PianoJournalApp extends StatelessWidget {
-  const PianoJournalApp({super.key, required this.sheetRepository});
+  const PianoJournalApp({
+    super.key,
+    required this.sheetRepository,
+    this.backupRepository,
+  });
 
   final SheetRepository sheetRepository;
+  final BackupRepository? backupRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +32,10 @@ class PianoJournalApp extends StatelessWidget {
             ...GlobalMaterialLocalizations.delegates,
           ],
           builder: (context, child) => ShadAppBuilder(child: child),
-          home: LibraryScreen(sheetRepository: sheetRepository),
+          home: LibraryScreen(
+            sheetRepository: sheetRepository,
+            backupRepository: backupRepository,
+          ),
         );
       },
     );
